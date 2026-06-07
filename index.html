@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ПапаМеханик | Автосервис в Казани | 20+ лет опыта</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f4f6f9;
+            color: #1a1a2e;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0a1c1a 0%, #0d2b26 100%);
+            color: white;
+            padding: 60px 0 50px;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #c49a6c, #e8c49a, #c49a6c);
+        }
+
+        .site-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .site-title .accent {
+            color: #c49a6c;
+        }
+
+        .master-name {
+            font-size: 1.1rem;
+            color: #c49a6c;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: #cccccc;
+            max-width: 650px;
+            margin-bottom: 35px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: #c49a6c;
+            color: #0a1c1a;
+        }
+
+        .btn-primary:hover {
+            background: #d4aa7a;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid #c49a6c;
+            color: #c49a6c;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: rgba(196,154,108,0.1);
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 70px 0;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            color: #666;
+            margin-bottom: 45px;
+            font-size: 1.05rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.25s;
+            border: 1px solid #efefef;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .service-desc {
+            color: #555;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .service-price {
+            color: #c49a6c;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-top: 1px solid #eee;
+            padding-top: 12px;
+            margin-top: 8px;
+        }
+
+        /* Галерея — цветные блоки с иконками */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .gallery-item {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            border: 1px solid #eee;
+        }
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+        .gallery-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .gallery-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        .gallery-desc {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .part-category {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            border-top: 4px solid;
+        }
+
+        .premium { border-top-color: #c9a03d; }
+        .standard { border-top-color: #5a7d9a; }
+        .economy { border-top-color: #8b9a6e; }
+
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .category-desc {
+            color: #555;
+            margin-bottom: 15px;
+        }
+        .category-example {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: #c49a6c;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .address-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .info-box {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 20px;
+        }
+        .info-line {
+            margin: 18px 0;
+            padding-left: 12px;
+            border-left: 3px solid #c49a6c;
+        }
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            height: 350px;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .form-container {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 1rem;
+        }
+        .full-width {
+            grid-column: span 2;
+        }
+        .submit-btn {
+            background: #0a1c1a;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background: #c49a6c;
+            color: #0a1c1a;
+        }
+
+        .footer {
+            background: #0a1c1a;
+            color: #888;
+            text-align: center;
+            padding: 35px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            .address-grid, .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .site-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <h1 class="site-title">Папа<span class="accent">Механик</span></h1>
+        <div class="master-name">Главный мастер — Айнур			 | Стаж 20+ лет</div>
+        <p class="tagline">Автосервис в Казани. Ремонт любой сложности. Любые запчасти под заказ.</p>
+        <div class="button-group">
+            <a href="tel:+79196968413" class="btn btn-primary">Позвонить </a>
+            <a href="https://t.me/darklemi" target="_blank" class="btn btn-outline">Telegram</a>
+            <a href="https://wa.me/79196968413" target="_blank" class="btn btn-outline">WhatsApp</a>
+        </div>
+    </div>
+</header>
+
+<!-- УСЛУГИ -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Услуги и цены</h2>
+        		
+        <div class="services-grid">
+            <div class="service-card"><div class="service-title">Механический ремонт</div><div class="service-desc">Ходовая, тормозная система, подвеска</div><div class="service-price">от 1 800 ₽/час</div></div>
+            <div class="service-card"><div class="service-title">Замена масла</div><div class="service-desc">Моторное, трансмиссионное, замена фильтров</div><div class="service-price">от 700 ₽ + масло</div></div>
+            <div class="service-card"><div class="service-title">Компьютерная диагностика</div><div class="service-desc">Снятие ошибок, проверка датчиков, адаптация</div><div class="service-price">1 200 ₽</div></div>
+            <div class="service-card"><div class="service-title">Замена ремня ГРМ</div><div class="service-desc">Полный комплект (ремень, ролики, помпа)</div><div class="service-price">от 3 500 ₽</div></div>
+            <div class="service-card"><div class="service-title">Ремонт ходовой</div><div class="service-desc">Замена сайлентблоков, шаровых, стоек стабилизатора</div><div class="service-price">от 2 500 ₽</div></div>
+            <div class="service-card"><div class="service-title">Ремонт больших авто</div><div class="service-desc">Микроавтобусы, внедорожники, коммерческий транспорт</div><div class="service-price">от 2 200 ₽/час</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ГАЛЕРЕЯ — ТЕПЕРЬ БЕЗ КАРТИНОК -->
+<section style="background: #f9fafc;">
+    <div class="container">
+
+        <div class="gallery">
+            <div class="gallery-item"><div class="gallery-icon">🔧</div><div class="gallery-title">Ремонт двигателя</div><div class="gallery-desc">Замена поршневой, ГРМ, головки блока</div></div>
+            <div class="gallery-item"><div class="gallery-icon">📱</div><div class="gallery-title">Диагностика авто</div><div class="gallery-desc">Компьютерная проверка всех систем</div></div>
+            <div class="gallery-item"><div class="gallery-icon">🛢️</div><div class="gallery-title">Замена масла</div><div class="gallery-desc">Моторное и трансмиссионное масло</div></div>
+            <div class="gallery-item"><div class="gallery-icon">🏭</div><div class="gallery-title">Большой ангар</div><div class="gallery-desc">Заезд для машин любых габаритов</div></div>
+            <div class="gallery-item"><div class="gallery-icon">🔩</div><div class="gallery-title">Подвеска авто</div><div class="gallery-desc">Замена амортизаторов, сайлентблоков</div></div>
+            <div class="gallery-item"><div class="gallery-icon">🖥️</div><div class="gallery-title">Диагностика сканером</div><div class="gallery-desc">Профессиональное оборудование</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ПРОДАЖА ЗАПЧАСТЕЙ -->
+<section>
+    <div class="container">
+        <h2 class="section-title">Продажа автозапчастей</h2>
+        <p class="section-subtitle">Любые детали под заказ — привезём за пару дней</p>
+        <div class="parts-grid">
+            <div class="part-category premium">
+                <div class="category-title">Премиум-класс</div>
+                <div class="category-desc">Оригинальные запчасти BMW, Mercedes, Audi, Lexus, Porsche. Гарантия 12 месяцев.</div>
+                <div class="service-price">Цены: уточняйте</div>
+                <div class="category-example">Оригинал BOSCH, ZF, Sachs, Lemförder</div>
+            </div>
+            <div class="part-category standard">
+                <div class="category-title">Стандарт / ОЕ-качество</div>
+                <div class="category-desc">Качественные аналоги: TRW, Febi, SKF, NGK. Оптимальное соотношение цена/качество.</div>
+                <div class="service-price">Цены: средний сегмент</div>
+                <div class="category-example">Амортизаторы от 3 500 ₽, колодки от 1 800 ₽</div>
+            </div>
+            <div class="part-category economy">
+                <div class="category-title">Эконом / Бюджетный сегмент</div>
+                <div class="category-desc">Надёжные недорогие запчасти для отечественных и азиатских авто. Заказ за 1–2 дня.</div>
+                <div class="service-price">Цены: минимальные</div>
+                <div class="category-example">Масло от 1 200 ₽, фильтры от 300 ₽, ремень ГРМ от 1 000 ₽</div>
+            </div>
+        </div>
+        <div style="margin-top: 30px; background: #eef2f0; padding: 20px; border-radius: 16px; text-align: center;">
+            <strong>Ввозим любые запчасти под заказ</strong> — если нет в наличии, привезём из Европы, ОАЭ, Кореи, Китая за пару	 дней.
+        </div>
+    </div>
+</section>
+
+<!-- О НАС + СТАЖ 20+ ЛЕТ -->
+<section style="background: #ffffff;">
+    <div class="container">
+        <h2 class="section-title">О нас</h2>
+        <div class="stats-grid">
+            <div><div class="stat-number">20+ лет</div><div class="stat-label">общий стаж</div></div>
+            <div><div class="stat-number">Оплата</div><div class="stat-label">нал/безнал+НДС</div></div>
+            <div><div class="stat-number">Контракт</div><div class="stat-label">подпишем долгосрочный контракт для дальнейшего сотрудничества</div></div>
+            <div><div class="stat-number">24 ч</div><div class="stat-label">средний срок ремонта</div></div>
+            <div><div class="stat-number">60+</div><div class="stat-label">поставщиков деталей</div></div>
+        </div>
+        <div class="info-grid">
+            <div class="info-card"><strong>Гарантия на работы</strong><br>6 месяцев на все виды ремонта. Даём чек и гарантийный талон.</div>
+          
+            <div class="info-card"><strong>Прозрачные цены</strong><br>Калькуляция до начала работ, никаких скрытых доплат.</div>
+            <div class="info-card"><strong>Ангар для любых машин</strong><br>Заезд для фургонов, микроавтобусов, внедорожников.</div>
+        </div>
+    </div>
+</section>
+
+<!-- АДРЕС И КАРТА -->
+<section class="address-section">
+    <div class="container">
+        <div class="address-grid">
+            <div>
+                <h2 class="section-title">Как нас найти</h2>
+                <div class="info-box">
+                    <div class="info-line"><strong>Адрес:</strong> г. Казань, село Шигали, ул. Лесная, 111</div>
+                    <div class="info-line"><strong>График работы:</strong> Ежедневно, 09:00 – 21:00</div>
+                    <div class="info-line"><strong>По приезду позвоните:</strong> +7 (919) 696-84-13 — откроем ворота</div>
+                    <div class="info-line"><strong>Парковка:</strong> Есть, заезд для фургонов и микроавтобусов</div>
+                   
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=49.040531,55.975138&z=17&pt=49.040531,55.975138&l=map" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ФОРМА ЗАЯВКИ -->
+<section>
+    <div class="container">
+        <div class="form-container">
+            <h2 class="section-title" style="margin-bottom: 10px;">Записаться к механику</h2>
+            <p class="section-subtitle">Оставьте заявку — перезвоним в течение часа</p>
+            <form id="orderForm">
+                <div class="form-grid">
+                    <input type="text" id="name" placeholder="Ваше имя *" required>
+                    <input type="tel" id="phone" placeholder="Телефон *" required>
+                    <input type="text" id="carModel" placeholder="Марка, модель">
+                    <select id="serviceType">
+                        <option>Ремонт</option>
+                        <option>Замена масла</option>
+                        <option>Диагностика</option>
+                        <option>Подбор запчастей</option>
+                        <option>Купить запчасть</option>
+                    </select>
+                    <textarea id="comment" rows="3" placeholder="Что случилось? Или какая запчасть нужна?" class="full-width"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Отправить заявку мастеру</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <p>© ПапаМеханик — автосервис в Казани, село Шигали, ул. Лесная, 111 | Стаж 20+ лет</p>
+        <p>+7 (919) 696-84-13 | Telegram: @darklemi | Запчасти премиум, стандарт, эконом</p>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        let name = document.getElementById('name').value.trim();
+        let phone = document.getElementById('phone').value.trim();
+        let car = document.getElementById('carModel').value.trim();
+        let service = document.getElementById('serviceType').value;
+        let comment = document.getElementById('comment').value.trim();
+
+        if(!name || !phone) {
+            alert("Заполните имя и телефон");
+            return;
+        }
+
+        let text = `НОВАЯ ЗАЯВКА в автосервис%0A%0AИмя: ${name}%0AТелефон: ${phone}%0AАвто: ${car || "—"}%0AУслуга: ${service}%0AСообщение: ${comment || "—"}%0A%0AАдрес: с. Шигали, ул. Лесная 111`;
+        let tgUrl = `https://t.me/darklemi?text=${encodeURIComponent(text)}`;
+        window.open(tgUrl, '_blank');
+        alert("Заявка готова. Нажмите «Отправить» в Telegram.");
+        document.getElementById('orderForm').reset();
+    });
+</script>
+</body>
+</html>
